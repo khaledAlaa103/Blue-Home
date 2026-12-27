@@ -1264,6 +1264,36 @@ html[dir="ltr"] .num { text-align: left; }
 }
 @media (min-width: 980px) { .nav-toggle-label, .mobile-signup { display: none; } }
 /* Phone: a clear «Sign up» strip right under the header for visitors who are not signed in. */
-.mobile-signup { display: flex; align-items: center; gap: 8px; padding-block: 0 8px; }
-.mobile-signup .btn { flex: 1; min-height: 38px; padding-block: 0; justify-content: center; font-weight: 800; font-size: 0.9rem; box-shadow: none; }
-.mobile-signup-login { flex: none; min-height: 38px; font-size: 0.88rem; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid #c9d7f5; border-radius: 12px; background: #f8faff; color: var(--blue-d); font-weight: 800; white-space: nowrap; }
+/* Desktop: two small matching buttons at the end of the nav. */
+@media (min-width: 980px) {
+  .header .nav-auth { display: flex; gap: 8px; margin-inline-start: 10px; }
+  .header .nav-auth .btn { min-height: 38px; padding: 0 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 700; white-space: nowrap; box-shadow: none; }
+  .header .nav .nav-auth .btn-primary { background: var(--blue); color: #fff; }
+  /* The account icon would only repeat the two buttons for a visitor. */
+  .header .account-guest { display: none; }
+}
+@media (min-width: 980px) and (max-width: 1150px) {
+  .header .topbar { gap: 12px; }
+  .header .nav { gap: 0; }
+  .header .nav a:not(.btn) { padding-inline: 8px; }
+}
+/* Phone: two matching buttons under the header, centred, never stretched. */
+@media (max-width: 979px) {
+  .mobile-signup { display: flex; justify-content: center; gap: 10px; padding-block: 0 10px; }
+  .mobile-signup .btn, .mobile-signup-login {
+    flex: 1 1 0;
+    max-width: 170px;
+    min-height: 38px;
+    padding: 0 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--blue);
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: none;
+  }
+  .mobile-signup-login { background: #fff; color: var(--blue-d); }
+}
